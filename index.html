@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Loss Aggressiveness Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Hair Loss Aggressiveness Calculator</h1>
+        <p class="description">Answer these questions to assess the aggressiveness of your hair loss</p>
+        
+        <form id="hairLossCalculator" class="calculator-form">
+            <div class="form-section">
+                <label for="age">1. What is your age?</label>
+                <input type="number" id="age" name="age" min="18" max="100" required>
+            </div>
+            
+            <div class="form-section">
+                <label>2. What is the current severity of your hair loss?</label>
+                <div class="radio-options">
+                    <label class="radio-label">
+                        <input type="radio" name="severity" value="1" required>
+                        <span>Minimal (slight recession)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="severity" value="2">
+                        <span>Mild (noticeable thinning)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="severity" value="3">
+                        <span>Moderate (clear thinning/balding)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="severity" value="4">
+                        <span>Advanced (significant hair loss)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="severity" value="5">
+                        <span>Severe (extensive balding)</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <label>3. What is your goal?</label>
+                <div class="radio-options">
+                    <label class="radio-label">
+                        <input type="radio" name="goal" value="stop" required>
+                        <span>Stop further hair loss</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="goal" value="reverse">
+                        <span>Reverse hair loss/regrow hair</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="form-section">
+                <label>4. Family history of hair loss (select all that apply):</label>
+                <div class="checkbox-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="family" value="father">
+                        <span>Father has hair loss</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="family" value="grandfather_paternal">
+                        <span>Paternal grandfather has/had hair loss</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="family" value="grandfather_maternal">
+                        <span>Maternal grandfather has/had hair loss</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="family" value="uncle_paternal">
+                        <span>Paternal uncle(s) has/had hair loss</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="family" value="uncle_maternal">
+                        <span>Maternal uncle(s) has/had hair loss</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="family" value="none">
+                        <span>No family history of hair loss</span>
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="calculate-btn">Calculate Score</button>
+        </form>
+        
+        <div id="results" class="results-container hidden">
+            <h2>Your Hair Loss Aggressiveness Score</h2>
+            <div class="score-display">
+                <div class="score-value"><span id="score">--</span>/5</div>
+                <div class="score-meter">
+                    <div class="meter-bar">
+                        <div id="meter-fill"></div>
+                    </div>
+                    <div class="meter-labels">
+                        <span>Low</span>
+                        <span>Moderate</span>
+                        <span>High</span>
+                    </div>
+                </div>
+            </div>
+            <div class="score-interpretation">
+                <h3>What your score means:</h3>
+                <div id="interpretation"></div>
+            </div>
+            <button id="recalculate" class="recalculate-btn">Recalculate</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html> 
